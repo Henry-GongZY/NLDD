@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>奶酪大盗 · Cheese Thief</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">🧀</span>
+      <h1>奶酪大盗</h1>
+    </div>
+    <div id="room-meta" class="room-meta"></div>
+  </header>
+
+  <main class="container">
+    <!-- 加入房间 -->
+    <section id="join-section" class="card">
+      <h2>加入房间</h2>
+      <div class="row">
+        <label>房间号</label>
+        <input id="roomIdInput" placeholder="如：CHEESE" maxlength="12" />
+      </div>
+      <div class="row">
+        <label>昵称</label>
+        <input id="nameInput" placeholder="你的名字" maxlength="20" />
+      </div>
+      <button id="joinBtn" class="primary">加入 / 创建房间</button>
+      <p class="tip">小贴士：第一个进入房间的人是<strong>主持人</strong>，可设置每小时时长并开始游戏。</p>
+      <div id="errJoin" class="error"></div>
+    </section>
+
+    <!-- 大厅 -->
+    <section id="lobby-section" class="card hidden">
+      <div class="card-header">
+        <h2>玩家列表</h2>
+        <div class="right">
+          <label for="durationSelect">每小时时长</label>
+          <select id="durationSelect">
+            <option value="15">15 秒</option>
+            <option value="30">30 秒</option>
+            <option value="45">45 秒</option>
+            <option value="60" selected>60 秒</option>
+            <option value="90">90 秒</option>
+            <option value="120">120 秒</option>
+          </select>
+          <button id="startBtn" class="primary">开始游戏</button>
+        </div>
+      </div>
+      <ul id="playersList" class="players"></ul>
+      <div class="notice">建议 3–10 人游玩。开始后不能再加入房间。</div>
+    </section>
+
+    <!-- 游戏进行 -->
+    <section id="game-section" class="card hidden">
+      <div class="timeline" id="timeline">
+        <!-- 小时进度条（1..6） -->
+      </div>
+
+      <div class="status-line">
+        <span id="statusText">等待中…</span>
+        <span id="countdown" class="countdown"></span>
+      </div>
+
+      <div class="grid">
+        <div class="pane">
+          <h3>当前小时</h3>
+          <div id="hourInfo" class="info-box">—</div>
+          <div id="awakeBox" class="info-box">
+            <div class="sub">同小时醒来的人</div>
+            <ul id="awakeList"></ul>
+          </div>
+          <div id="cheeseBox" class="info-box">
+            <div class="sub">奶酪状态（仅当你此小时醒着时可见）</div>
+            <div id="cheeseState" class="badge">—</div>
+          </div>
+        </div>
+        <div class="pane">
+          <h3>操作</h3>
+          <div id="wakeReveal" class="pill">你的点数（醒来时间）：<span id="yourWake">—</span></div>
+          <div id="yourRole" class="pill">你的身份：<span id="roleText">—</span></div>
+          <div id="peekArea" class="info-box hidden">
+            <div class="sub">本小时只有你一人醒着，可查看任意一名玩家的点数</div>
+            <div class="row">
+              <select id="peekTarget"></select>
+              <button id="peekBtn">查看点数</button>
+            </div>
+            <div id="peekResult" class="muted"></div>
+          </div>
+          <div id="eventsLog" class="log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 收官阶段（选择共犯） -->
+    <section id="post-section" class="card hidden">
+      <h2>收官阶段</h2>
+      <div id="postContent" class="info-box">等待大盗指定共犯…</div>
+    </section>
+
+    <!-- 结算 -->
+    <section id="end-section" class="card hidden">
+      <h2>游戏结束</h2>
+      <div id="endSummary" class="info-box"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© 奶酪大盗</span>
+    <span class="muted">建议使用桌面端或横屏手机体验</span>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
